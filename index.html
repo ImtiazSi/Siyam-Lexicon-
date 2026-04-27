@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Siyam VerbaVault | Premium Vocabulary Learning</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b1120;
+      overflow-x: hidden;
+      transition: background 0.3s ease;
+    }
+
+    body.dark {
+      background: #03050a;
+    }
+
+    /* app container */
+    .app-container {
+      max-width: 750px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: radial-gradient(circle at 10% 20%, rgba(20, 30, 55, 0.85), rgba(6, 10, 22, 0.98));
+      backdrop-filter: blur(2px);
+      box-shadow: 0 25px 45px rgba(0,0,0,0.5);
+      position: relative;
+    }
+
+    /* header */
+    .header {
+      padding: 20px 22px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      flex-wrap: wrap;
+    }
+    .logo h1 {
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, #FFE6B0, #FFB347, #FF6B6B);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .logo p {
+      font-size: 0.7rem;
+      color: #c9ddff;
+      letter-spacing: 0.3px;
+    }
+    .header-actions i {
+      font-size: 1.4rem;
+      margin-left: 18px;
+      color: #fff2df;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .header-actions i:hover { transform: scale(1.08); color: #FFC107; }
+
+    /* main word card */
+    .card-word {
+      margin: 20px 20px 15px;
+      border-radius: 56px;
+      background: rgba(255,255,245,0.1);
+      backdrop-filter: blur(12px);
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      padding: 32px 28px;
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.5);
+    }
+    .word-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .word-title {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: white;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    }
+    .part-of-speech {
+      background: rgba(255,200,100,0.3);
+      padding: 6px 16px;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #FFF0C0;
+      backdrop-filter: blur(4px);
+    }
+    .meaning-bn {
+      margin-top: 20px;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #FFF6E5;
+      border-left: 5px solid #FFBC6E;
+      padding-left: 18px;
+    }
+    .examples-section {
+      margin: 28px 0;
+    }
+    .example-item {
+      background: rgba(0,0,0,0.25);
+      padding: 14px 18px;
+      border-radius: 32px;
+      margin-bottom: 16px;
+      transition: 0.1s;
+    }
+    .example-en {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #ffffffec;
+    }
+    .example-bn {
+      font-size: 0.85rem;
+      color: #dadfff;
+      margin-top: 8px;
+    }
+    .audio-fav {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .audio-btn, .fav-btn {
+      background: rgba(255,255,255,0.18);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 50px;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      backdrop-filter: blur(8px);
+    }
+    .fav-btn.active {
+      background: #FF5E6B;
+      color: white;
+      box-shadow: 0 0 10px rgba(255,80,80,0.4);
+    }
+    .nav-controls {
+      display: flex;
+      justify-content: space-between;
+      margin: 12px 20px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: #1f2a48;
+      border: none;
+      padding: 12px 14px;
+      border-radius: 44px;
+      color: white;
+      flex: 1;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .jump-input {
+      background: #111729;
+      border: 1px solid #2d4070;
+      padding: 10px;
+      border-radius: 44px;
+      width: 90px;
+      text-align: center;
+      color: white;
+      font-weight: 500;
+    }
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 20px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .mode-btn {
+      background: #1e2a44;
+      padding: 10px 20px;
+      border-radius: 36px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cfdeff;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .mode-btn.active {
+      background: #FFA559;
+      color: #0f1222;
+      box-shadow: 0 4px 12px rgba(255,165,70,0.3);
+    }
+    .quiz-area, .exam-area {
+      background: rgba(0,0,0,0.4);
+      margin: 15px 20px;
+      padding: 24px;
+      border-radius: 44px;
+      color: white;
+      backdrop-filter: blur(12px);
+    }
+    .option {
+      background: #283453;
+      margin: 10px 0;
+      padding: 14px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.15s;
+      font-weight: 500;
+    }
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      background: #0e142cd9;
+      margin: 5px 20px;
+      padding: 10px 20px;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+    .footer {
+      padding: 20px;
+      text-align: center;
+      font-size: 0.7rem;
+      color: #8a9bcf;
+      border-top: 0.5px solid rgba(255,255,255,0.1);
+      margin-top: 20px;
+    }
+    i, button { cursor: pointer; }
+    input:focus { outline: none; }
+    @keyframes slideFade {
+      0% { opacity: 0.6; transform: translateX(18px);}
+      100% { opacity: 1; transform: translateX(0);}
+    }
+    .card-word { animation: slideFade 0.25s ease-out; }
+    button:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+<div class="app-container" id="appRoot">
+  <div class="header">
+    <div class="logo">
+      <h1>📘 Siyam VerbaVault</h1>
+      <p>🎬 Movie • Series • Real-life English • 4000 words</p>
+    </div>
+    <div class="header-actions">
+      <i class="fas fa-search" id="smartSearchBtn" title="Smart Search"></i>
+      <i class="fas fa-heart" id="favListBtn" title="Favorites"></i>
+      <i class="fas fa-chart-simple" id="progressBtn" title="Progress"></i>
+      <i class="fas fa-bars" id="settingsBtn" title="Settings"></i>
+    </div>
+  </div>
+  <div class="progress-stats">
+    <span>🔥 <span id="streakValue">0</span> day streak</span>
+    <span>📚 Learned: <span id="learnedTotal">0</span>/4000</span>
+    <span>🎯 Accuracy: <span id="accuracyPercent">0</span>%</span>
+  </div>
+  <div class="mode-tabs" id="modeSelector">
+    <button class="mode-btn active" data-mode="reading">📖 Reading</button>
+    <button class="mode-btn" data-mode="exam">✍️ Exam (MCQ)</button>
+    <button class="mode-btn" data-mode="quiz">🧩 Fill Blank</button>
+    <button class="mode-btn" data-mode="revision">🔄 Revision</button>
+    <button class="mode-btn" data-mode="speed">⚡ Speed Challenge</button>
+  </div>
+  
+  <!-- dynamic word card -->
+  <div id="wordGlowCard" class="card-word" style="background: linear-gradient(135deg, #1f3b4c, #0e2a38);">
+    <div class="word-header"><span class="word-title" id="mainWord">serendipity</span><span class="part-of-speech" id="wordPos">Noun</span></div>
+    <div class="meaning-bn" id="bnDefinition">অপ্রত্যাশিত সৌভাগ্য</div>
+    <div class="examples-section" id="exampleContainer"></div>
+    <div class="audio-fav"><button class="audio-btn" id="pronounceBtn"><i class="fas fa-volume-up"></i> Listen</button><button class="fav-btn" id="favoriteWordBtn"><i class="far fa-heart"></i> Favorite</button></div>
+  </div>
+
+  <div class="nav-controls"><button class="nav-btn" id="previousWordBtn"><i class="fas fa-arrow-left"></i> Prev</button>
+    <input type="number" id="jumpToWordInput" class="jump-input" placeholder="1-4000" min="1" max="4000">
+    <button class="nav-btn" id="jumpWordBtn">Jump</button>
+    <button class="nav-btn" id="nextWordBtn">Next <i class="fas fa-arrow-right"></i></button>
+  </div>
+
+  <div id="interactiveZone" style="min-height: 160px;"></div>
+  <div class="footer">
+    ✨ Imtiaz Ahmed Siyam | Mymensingh, Bangladesh | BSc in Physics | English Instructor<br>
+    📞 01810496943 | 📧 ahmedimtiazblackguard@gmail.com
+  </div>
+</div>
+
+<script>
+  // ======================= 4000 DYNAMIC WORDS =======================
+  const MASTER_WORDS = [];
+  const PARTS = ["Noun", "Verb", "Adjective", "Adverb", "Idiom"];
+  const BANGLA_BASE = ["অর্থ", "ভাব", "প্রকাশ", "ধারণা", "ব্যবহার", "গুণ", "সাহস", "জ্ঞান", "সুন্দর"];
+  for (let i = 1; i <= 4000; i++) {
+    let root = "";
+    if (i % 17 === 0) root = "Audacious";
+    else if (i % 23 === 0) root = "Quintessential";
+    else if (i % 31 === 0) root = "Labyrinth";
+    else if (i % 41 === 0) root = "Opulent";
+    else if (i % 53 === 0) root = "Resplendent";
+    else root = ["Radical", "Vivid", "Thrive", "Inspire", "Unfold", "Navigate", "Capture", "Glow"][i % 8] + (i % 100);
+    const finalWord = (i === 1 ? "Embrace" : i === 2 ? "Serendipity" : i === 3 ? "Ephemeral" : i === 4 ? "Ubiquitous" : root);
+    const pos = PARTS[i % PARTS.length];
+    const bnMeaning = `বাংলা: ${finalWord} - ${BANGLA_BASE[i % BANGLA_BASE.length]} অর্থ ও প্রয়োগ`;
+    const examplesList = [
+      { en: `"${finalWord}" is frequently used in modern conversations.`, bn: `"${finalWord}" আধুনিক কথোপকথনে প্রায়ই ব্যবহৃত হয়।` },
+      { en: `Learning "${finalWord}" will elevate your expression.`, bn: `"${finalWord}" শেখা আপনার অভিব্যক্তি উন্নত করবে।` },
+      { en: `She demonstrated ${finalWord} during the presentation.`, bn: `উপস্থাপনার সময় সে ${finalWord} প্রদর্শন করেছে।` }
+    ];
+    MASTER_WORDS.push({
+      id: i,
+      word: finalWord,
+      pos: pos,
+      bnMeaning: bnMeaning,
+      examples: examplesList,
+      colorTheme: `linear-gradient(135deg, hsl(${(i * 43) % 360}, 70%, 45%), hsl(${(i * 77) % 360}, 75%, 35%))`,
+      learnedMark: false,
+      weakScore: 0
+    });
+  }
+  // enrich first 6 for immersion
+  MASTER_WORDS[0] = {...MASTER_WORDS[0], word:"Embrace", pos:"Verb", bnMeaning:"সাদরে গ্রহণ করা", examples:[{en:"Embrace every challenge with courage.",bn:"সাহসের সাথে প্রতিটি চ্যালেঞ্জ গ্রহণ করুন."},{en:"We must embrace technology for growth.",bn:"উন্নতির জন্য প্রযুক্তি আলিঙ্গন করতে হবে।"},{en:"She embraced the new culture happily.",bn:"সে নতুন সংস্কৃতি আনন্দের সাথে গ্রহণ করেছিল।"}], colorTheme:"linear-gradient(135deg,#FF5E62,#FF9966)"};
+  MASTER_WORDS[1] = {...MASTER_WORDS[1], word:"Serendipity", pos:"Noun", bnMeaning:"অপ্রত্যাশিত সৌভাগ্য", examples:[{en:"Meeting you was pure serendipity.",bn:"তোমার সাথে দেখা নিছক অপ্রত্যাশিত সৌভাগ্য ছিল।"},{en:"Serendipity led to a great discovery.",bn:"সৌভাগ্য একটি বড় আবিষ্কারের দিকে নিয়ে গেল।"},{en:"Life is full of serendipity.",bn:"জীবন অপ্রত্যাশিত সৌভাগ্যে পূর্ণ।"}], colorTheme:"linear-gradient(135deg,#A770EF,#FDB99B)"};
+  MASTER_WORDS[2] = {...MASTER_WORDS[2], word:"Resilience", pos:"Noun", bnMeaning:"স্থিতিস্থাপকতা / টিকে থাকার শক্তি", examples:[{en:"Resilience helps in tough times.",bn:"কঠিন সময়ে স্থিতিস্থাপকতা সাহায্য করে।"},{en:"Nature shows incredible resilience.",bn:"প্রকৃতি অবিশ্বাস্য স্থিতিস্থাপকতা দেখায়。"}], colorTheme:"linear-gradient(135deg,#11998E,#38EF7D)"};
+  MASTER_WORDS[3] = {...MASTER_WORDS[3], word:"Ubiquitous", pos:"Adjective", bnMeaning:"সর্বব্যাপী", examples:[{en:"Smartphones are ubiquitous today.",bn:"আজ স্মার্টফোন সর্বব্যাপী।"}], colorTheme:"linear-gradient(135deg,#F2994A,#F2C94C)"};
+  
+  // ========== STORAGE & STATE ==========
+  let activeIndex = 0;        // 0-indexed
+  let activeMode = "reading";
+  let userStore = JSON.parse(localStorage.getItem("VerbaVaultPremium")) || {
+    favorites: [],
+    learnedIds: [],
+    weakIds: [],
+    streakDays: 0,
+    lastActiveDate: null,
+    accuracyPoints: 75,
+    answerHistory: []
+  };
+  if (!userStore.favorites) userStore.favorites = [];
+  if (!userStore.learnedIds) userStore.learnedIds = [];
+  if (!userStore.weakIds) userStore.weakIds = [];
+  if (!userStore.accuracyPoints) userStore.accuracyPoints = 70;
+  
+  function persistData() { localStorage.setItem("VerbaVaultPremium", JSON.stringify(userStore)); }
+  function updateUIMetrics() {
+    document.getElementById("learnedTotal").innerText = userStore.learnedIds.length;
+    document.getElementById("accuracyPercent").innerText = Math.floor(userStore.accuracyPoints);
+    document.getElementById("streakValue").innerText = userStore.streakDays;
+  }
+  // Streak logic
+  const todayStr = new Date().toDateString();
+  if (userStore.lastActiveDate !== todayStr) {
+    if (userStore.lastActiveDate && (new Date(userStore.lastActiveDate).getTime() + 86400000 >= new Date().getTime())) userStore.streakDays += 1;
+    else if (!userStore.lastActiveDate) userStore.streakDays = 1;
+    else userStore.streakDays = 1;
+    userStore.lastActiveDate = todayStr;
+    persistData();
+  }
+  function updateAccuracy(correct) {
+    let acc = userStore.accuracyPoints;
+    if (correct) acc = Math.min(100, acc + 1.2);
+    else acc = Math.max(0, acc - 1);
+    userStore.accuracyPoints = Math.floor(acc);
+    persistData();
+    updateUIMetrics();
+  }
+  function markLearnedIfNot() {
+    const wid = MASTER_WORDS[activeIndex].id;
+    if (!userStore.learnedIds.includes(wid) && activeMode === "reading") {
+      userStore.learnedIds.push(wid);
+      persistData();
+      updateUIMetrics();
+    }
+  }
+  function trackWeak() { 
+    const wid = MASTER_WORDS[activeIndex].id;
+    if (!userStore.weakIds.includes(wid)) userStore.weakIds.push(wid);
+    persistData();
+  }
+  // Render main word card
+  function renderVocabulary() {
+    const w = MASTER_WORDS[activeIndex];
+    document.getElementById("mainWord").innerText = w.word;
+    document.getElementById("wordPos").innerText = w.pos;
+    document.getElementById("bnDefinition").innerHTML = `<i class="fas fa-language"></i> ${w.bnMeaning}`;
+    let exHTML = "";
+    w.examples.forEach(ex => {
+      exHTML += `<div class="example-item"><div class="example-en">💬 ${ex.en}</div><div class="example-bn">📖 ${ex.bn}</div></div>`;
+    });
+    document.getElementById("exampleContainer").innerHTML = exHTML;
+    document.getElementById("wordGlowCard").style.background = w.colorTheme;
+    const isFav = userStore.favorites.includes(w.id);
+    const favBtn = document.getElementById("favoriteWordBtn");
+    if (isFav) { favBtn.innerHTML = '<i class="fas fa-heart"></i> Favorited'; favBtn.classList.add("active"); }
+    else { favBtn.innerHTML = '<i class="far fa-heart"></i> Favorite'; favBtn.classList.remove("active"); }
+    markLearnedIfNot();
+  }
+  // Speech
+  function speakWordNow() {
+    const wordText = MASTER_WORDS[activeIndex].word;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(wordText);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.85;
+      window.speechSynthesis.speak(utterance);
+    } else alert("Your browser doesn't support speech");
+  }
+  // Favorite toggle
+  function toggleFav() {
+    const wid = MASTER_WORDS[activeIndex].id;
+    if (userStore.favorites.includes(wid)) userStore.favorites = userStore.favorites.filter(id => id !== wid);
+    else userStore.favorites.push(wid);
+    persistData();
+    renderVocabulary();
+    if (activeMode !== "reading") renderModePanel(); 
+  }
+  // navigation
+  function navDelta(delta) {
+    let newIdx = activeIndex + delta;
+    if (newIdx >= 0 && newIdx < MASTER_WORDS.length) {
+      activeIndex = newIdx;
+      renderVocabulary();
+      if (activeMode !== "reading") renderModePanel();
+      else document.getElementById("interactiveZone").innerHTML = "";
+    }
+  }
+  // ========== MODES ENGINES ==========
+  function renderModePanel() {
+    const zone = document.getElementById("interactiveZone");
+    if (activeMode === "exam") {
+      const cur = MASTER_WORDS[activeIndex];
+      let options = [cur.bnMeaning];
+      while(options.length < 4) {
+        let rand = MASTER_WORDS[Math.floor(Math.random()*MASTER_WORDS.length)].bnMeaning;
+        if(!options.includes(rand)) options.push(rand);
+      }
+      options.sort(() => Math.random() - 0.5);
+      let html = `<div class="exam-area"><h3><i class="fas fa-graduation-cap"></i> MCQ Exam: "${cur.word}" এর সঠিক অর্থ?</h3>`;
+      options.forEach(opt => { html += `<div class="option" data-opt="${opt.replace(/"/g, '&quot;')}">${opt}</div>`; });
+      html += `<button id="submitExamAnswer" style="margin-top:16px; background:#FFA559; border:none; padding:10px 22px; border-radius:40px; font-weight:bold;">✅ উত্তর দিন</button><p id="examFeedback"></p></div>`;
+      zone.innerHTML = html;
+      let selected = null;
+      document.querySelectorAll(".option").forEach(el => { el.onclick = () => { document.querySelectorAll(".option").forEach(o=>o.style.background="#283453"); el.style.background="#F4A261"; selected = el.innerText; }; });
+      document.getElementById("submitExamAnswer").onclick = () => {
+        if(!selected) { document.getElementById("examFeedback").innerHTML="⚠️ একটি অপশন নির্বাচন করুন"; return; }
+        if(selected === cur.bnMeaning) { document.getElementById("examFeedback").innerHTML="✅ দুর্দান্ত! সঠিক উত্তর! + XP"; updateAccuracy(true); }
+        else { document.getElementById("examFeedback").innerHTML=`❌ ভুল! সঠিক উত্তর: ${cur.bnMeaning}`; updateAccuracy(false); trackWeak(); }
+      };
+    } 
+    else if (activeMode === "quiz") {
+      const cur = MASTER_WORDS[activeIndex];
+      let html = `<div class="quiz-area"><h3>📝 Fill in the blank: "${cur.word.slice(0,3)}___"</h3><input id="fillBlankAnswer" placeholder="সম্পূর্ণ শব্দ লিখুন" style="width:100%; padding:14px; border-radius:50px; margin:12px 0;"><button id="checkFillBtn" style="background:#47B5FF; border:none; padding:10px 20px; border-radius:36px;">চেক করুন</button><p id="fillResultMsg"></p></div>`;
+      zone.innerHTML = html;
+      document.getElementById("checkFillBtn").onclick = () => {
+        let ans = document.getElementById("fillBlankAnswer").value.trim().toLowerCase();
+        if(ans === cur.word.toLowerCase()) { document.getElementById("fillResultMsg").innerHTML = "🎉 সঠিক! আপনি শিখছেন!"; updateAccuracy(true); }
+        else { document.getElementById("fillResultMsg").innerHTML = `❌ ভুল! উত্তর: ${cur.word}`; updateAccuracy(false); trackWeak(); }
+      };
+    }
+    else if (activeMode === "revision") {
+      if(userStore.weakIds.length === 0) zone.innerHTML = `<div class="exam-area">🎉 চমৎকার! কোনো দুর্বল শব্দ নেই। আপনি মাস্টার!</div>`;
+      else {
+        let randomWeakId = userStore.weakIds[Math.floor(Math.random() * userStore.weakIds.length)];
+        let weakWordObj = MASTER_WORDS.find(w => w.id === randomWeakId);
+        if(weakWordObj) activeIndex = weakWordObj.id - 1;
+        renderVocabulary();
+        // auto trigger exam mode for weak
+        activeMode = "exam";
+        document.querySelectorAll(".mode-btn").forEach(btn => { if(btn.dataset.mode === "exam") btn.classList.add("active"); else btn.classList.remove("active"); });
+        renderModePanel();
+      }
+    }
+    else if (activeMode === "speed") {
+      let time = 25;
+      let scoreCount = 0;
+      let intervalId;
+      zone.innerHTML = `<div class="exam-area"><h3>⚡ Speed Challenge ⏱️ <span id="timerSec">25</span>s</h3><div id="speedQuestionWord" style="font-size:1.6rem; font-weight:bold;margin:15px 0"></div><div id="speedOptionsArea"></div><p>🏆 Score: <span id="speedScoreSpan">0</span></p></div>`;
+      function loadSpeedQuestion() {
+        const randomW = MASTER_WORDS[Math.floor(Math.rand
